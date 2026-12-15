@@ -382,6 +382,28 @@ def verify_theorem3_peano_and_vincent_descartes() -> dict[str, object]:
         assert c_0inf == exp_c, f"r_{n} root count on (0,inf): got {c_0inf}, expected {exp_c}"
         r_counts[n] = c_01
 
+    # (a2) Certify exact compact dyadic Vincent-Descartes Table 3 partitions for n in {2, 4, 6, 8, 10, 12}
+    #      and exact rational witness r_4(7/8) < -1/3 < 0.
+    r4_val = Fraction(0)
+    for c in reversed(build_r_n(4)):
+        r4_val = r4_val * Fraction(7, 8) + c
+    assert r4_val < Fraction(-1, 3), f"r_4(7/8) bound failed: {r4_val}"
+    table3_specs = [
+        (2, [Fraction(0), Fraction(1)], [1]),
+        (4, [Fraction(0), Fraction(3, 4), Fraction(7, 8), Fraction(1)], [0, 1, 1]),
+        (6, [Fraction(0), Fraction(3, 4), Fraction(1)], [0, 1]),
+        (8, [Fraction(0), Fraction(3, 4), Fraction(7, 8), Fraction(1)], [0, 1, 1]),
+        (10, [Fraction(0), Fraction(3, 4), Fraction(1)], [0, 1]),
+        (12, [Fraction(0), Fraction(7, 8), Fraction(15, 16), Fraction(1)], [0, 1, 1]),
+    ]
+    for n, pts, exp_vs in table3_specs:
+        r = build_r_n(n)
+        for pt in pts:
+            assert poly_eval_sign_frac(r, pt) != 0
+        got_vs = [descartes_bound_open_interval(r, pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
+        assert got_vs == exp_vs, f"Table 3 partition mismatch for r_{n}: got {got_vs}, expected {exp_vs}"
+        assert sign_variations(poly_shift_1(r)) == 0, f"V(r_{n}(1+t)) != 0"
+
     # (b) Exact Peano kernel constants:
     #     int_{-2}^2 P_2(v) dv = 3/2,  max_{v in [-2,2]} |P_3(v)| = 11/48
     #     Exact antiderivative check for C_4 = int_0^inf |G_1^{(4)}(y)| dy < 15:
@@ -399,32 +421,17 @@ def verify_theorem3_peano_and_vincent_descartes() -> dict[str, object]:
     assert C4_hi < Fraction(15), f"C4 upper bound failed: {C4_hi}"
     assert Fraction(11, 48) * C4_hi < Fraction(55, 16)
 
-    # (c) Exact antiderivative check for D_4 = int_0^inf |F_1^{(4)}(y)| dy < 28:
-    #     Q(u) = u^3 - 18 u^2 + 75 u - 60 has 3 real roots u_a < u_b < u_c.
-    #     Use exact 10-step bisection (denominator <= 10240) to keep Fractions tiny!
+    # (c) Exact hand-checkable brackets for Q(u) = u^3 - 18 u^2 + 75 u - 60 = 0
+    #     matching Section 4: [1.048, 1.049], [4.653, 4.654], [12.298, 12.299]
     def Q_poly(u: Fraction) -> Fraction:
         return u * u * u - 18 * u * u + 75 * u - 60
 
-    def bisect_Q(lo: Fraction, hi: Fraction) -> tuple[Fraction, Fraction]:
-        flo = Q_poly(lo)
-        fhi = Q_poly(hi)
-        assert flo * fhi < 0
-        for _ in range(12):
-            mid = (lo + hi) / 2
-            fm = Q_poly(mid)
-            if fm == 0:
-                return (mid, mid)
-            if flo * fm < 0:
-                hi = mid
-                fhi = fm
-            else:
-                lo = mid
-                flo = fm
-        return (lo, hi)
-
-    ua_lo, ua_hi = bisect_Q(Fraction(1), Fraction(11, 10))
-    ub_lo, ub_hi = bisect_Q(Fraction(45, 10), Fraction(47, 10))
-    uc_lo, uc_hi = bisect_Q(Fraction(12), Fraction(13))
+    ua_lo, ua_hi = Fraction(1048, 1000), Fraction(1049, 1000)
+    ub_lo, ub_hi = Fraction(4653, 1000), Fraction(4654, 1000)
+    uc_lo, uc_hi = Fraction(12298, 1000), Fraction(12299, 1000)
+    assert Q_poly(ua_lo) < 0 < Q_poly(ua_hi)
+    assert Q_poly(ub_lo) > 0 > Q_poly(ub_hi)
+    assert Q_poly(uc_lo) < 0 < Q_poly(uc_hi)
 
     def pf_iv(lo: Fraction, hi: Fraction) -> tuple[Fraction, Fraction]:
         p_lo = 6 + 12 * lo * lo - (27 * hi + hi * hi * hi)
@@ -440,8 +447,13 @@ def verify_theorem3_peano_and_vincent_descartes() -> dict[str, object]:
     _, eb_hi = exp_neg_interval(ub_lo / 2, terms=20)
     _, ec_hi = exp_neg_interval(uc_lo / 2, terms=20)
 
+    # Check paper's hand-checkable bounds: |F1'''(ya)| < 6.10, |F1'''(yb)| < 3.87, |F1'''(yc)| < 0.80
+    assert (-pfa_lo) * ea_hi < Fraction(610, 100)
+    assert pfb_hi * eb_hi < Fraction(387, 100)
+    assert (-pfc_lo) * ec_hi < Fraction(80, 100)
+
     D4_hi = 6 + 2 * (-pfa_lo) * ea_hi + 2 * pfb_hi * eb_hi + 2 * (-pfc_lo) * ec_hi
-    assert D4_hi < Fraction(28), f"D4 upper bound failed: {D4_hi}"
+    assert D4_hi < Fraction(2754, 100) < Fraction(28), f"D4 upper bound failed: {D4_hi}"
     assert Fraction(11, 48) * D4_hi < Fraction(77, 12)
 
     # (d) Exact Peano analytic sign bounds for n = 4m >= 16 and n = 4m+2 >= 14:
@@ -541,6 +553,10 @@ def cross_check_tex(tex_path: str) -> None:
         "77/12",
         "529/729",
         "392/18225",
+        "1.048",
+        "4.653",
+        "12.298",
+        "15/16",
         "Lluis Eriksson",
     ]
     missing = [tok for tok in required_tokens if tok not in tex]

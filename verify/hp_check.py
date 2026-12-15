@@ -180,9 +180,46 @@ def main() -> None:
         s_ex = (lo + hi) / 2
         s_as = mp.pi / (2 * N) - (mp.log(2 * N) / 2 - c_mod) / (N * N)
         assert abs(s_ex - s_as) < mp.mpf("5.0") / (N ** 3)
+
+    # 4b. Verify BOTH fourth-order Peano identities (peano-4m) and (peano-4m2) with +P_{3,per}(t) to 45+ digits!
+    def P3_per(v_val: mp.mpf) -> mp.mpf:
+        t = mp.fmod(v_val + 2, 4)
+        if t < 0:
+            t += 4
+        w = t - 2
+        sgn = mp.mpf(1)
+        if w > 0:
+            w = -w
+            sgn = mp.mpf(-1)
+        if w <= mp.mpf("-1.5"):
+            res = (w + 2) ** 3 / 6 - mp.mpf("0.375") * (w + 2)
+        elif w <= mp.mpf("-0.5"):
+            res = -mp.mpf(11) / 48 + (w + 1) ** 2 / 4
+        else:
+            res = mp.mpf("0.375") * w - w ** 3 / 6
+        return sgn * res
+
+    s_p = mp.mpf("0.03")
+    for n_p, is_4m in [(8, True), (10, False)]:
+        lhs_p = mp.exp(-s_p / 8) * sum(
+            (1 if ((k * (k + 3) // 2) % 2 == 0) else -1) * (2 * k + 1) * mp.exp(-s_p * k * (k + 1) / 2)
+            for k in range(n_p + 1)
+        )
+        integ_p = mp.mpf(0)
+        for j in range(2 * n_p):
+            a_i, b_i = mp.mpf(j) / 2, mp.mpf(j + 1) / 2
+            integ_p += mp.quad(
+                lambda t: P3_per(t) * (s_p ** 2) * 2 * t * ((s_p * t * t) ** 2 - 10 * s_p * t * t + 15) * mp.exp(-s_p * t * t / 2),
+                [a_i, b_i],
+            )
+        G_n = 2 * n_p * mp.exp(-s_p * n_p * n_p / 2)
+        G_nh = 2 * (n_p + mp.mpf("0.5")) * mp.exp(-s_p * (n_p + mp.mpf("0.5")) ** 2 / 2)
+        G2_n = 2 * s_p * n_p * (s_p * n_p * n_p - 3) * mp.exp(-s_p * n_p * n_p / 2)
+        rhs_p = (G_nh - G_n + mp.mpf("0.375") * G2_n + integ_p) if is_4m else (G_n - G_nh - mp.mpf("0.375") * G2_n + integ_p)
+        assert abs(lhs_p - rhs_p) < mp.mpf("1e-45"), f"Peano identity error at n={n_p}: {abs(lhs_p - rhs_p)}"
     print("HP_THEOREM3_IMAG_PASS")
 
-    # 5. Verify Theorem 4: heat-kernel integral identity for beta < 1 and Dirichlet beta for beta in (1, 2)
+    # 5. Verify Theorem 4: heat-kernel integral identity for beta < 1, subcritical gap m_{2m}^{(beta)} -> beta_Dir(-beta), and beta in (1, 2)
     mp.mp.dps = 50
 
     def q_inf_exact(u: mp.mpf) -> mp.mpf:
@@ -222,6 +259,17 @@ def main() -> None:
             for k in range(300)
         )
         assert val < 0, f"Expected negative q_inf^({b_str}) at t=0.05, got {val}"
+
+    # Verify subcritical gap m_{40}^{(beta)} > beta_Dir(-beta) and close to beta_Dir(-beta) for beta in {0, 0.5}
+    for b_str in ["0.0", "0.5"]:
+        beta = mp.mpf(b_str)
+        b_dir = mp.power(4, beta) * (mp.zeta(-beta, mp.mpf("0.25")) - mp.zeta(-beta, mp.mpf("0.75")))
+        xs = [mp.mpf(i) / 100 for i in range(1, 101)]
+        mn_40 = min(
+            sum((1 if k % 2 == 0 else -1) * mp.power(2 * k + 1, beta) * (x ** (k * (k + 1) // 2)) for k in range(41))
+            for x in xs
+        )
+        assert b_dir < mn_40 < b_dir + mp.mpf("0.01"), f"Subcritical gap check failed at beta={b_str}: {mn_40} vs {b_dir}"
     print("HP_THEOREM4_BETA_PASS")
     print("HP_ALL_PASS")
 

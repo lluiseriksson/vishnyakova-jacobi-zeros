@@ -358,4 +358,18 @@ theorem supercritical_beta2_witness :
     ((729 : Int) - 2 * 729 + 200 = -529) ∧ (392 < 18225) := by
   constructor <;> omega
 
+/-- Lemma 4.1 exact second-difference identity:
+    `Delta_{k+1} - Delta_k = (2k+5)(c - b) - (2k+1)(b - a)`
+    where `Delta_k = (2k+3) b - (2k+1) a` and `Delta_{k+1} = (2k+5) c - (2k+3) b`. -/
+theorem lemma4_1_second_diff (k a b c : Int) :
+    ((2 * k + 5) * c - (2 * k + 3) * b) - ((2 * k + 3) * b - (2 * k + 1) * a) =
+    (2 * k + 5) * (c - b) - (2 * k + 1) * (b - a) := by
+  have h1 : (2 * k + 5) * (c - b) = (2 * k + 5) * c - (2 * k + 5) * b := Int.mul_sub _ _ _
+  have h2 : (2 * k + 1) * (b - a) = (2 * k + 1) * b - (2 * k + 1) * a := Int.mul_sub _ _ _
+  have h3 : (2 * k + 5) * b + (2 * k + 1) * b = 2 * ((2 * k + 3) * b) := by
+    rw [← Int.add_mul]
+    have hc : (2 * k + 5) + (2 * k + 1) = 2 * (2 * k + 3) := by omega
+    rw [hc, Int.mul_assoc]
+  omega
+
 end Vishnyakova

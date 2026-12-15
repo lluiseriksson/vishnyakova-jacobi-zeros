@@ -22,7 +22,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\betaDir}{\beta_{\mathrm{Dir}}}
 
-\title{\textbf{Resolution of Vishnyakova's Conjecture on Real Zeros of Truncated Jacobi Theta Series, Mod-4 Axial Zero Classification, Modular Asymptotics, and the Critical Exponent \texorpdfstring{$\beta_c = 1$}{beta\_c = 1}}}
+\title{\textbf{Resolution of Vishnyakova's Conjecture on Real Zeros of Truncated Jacobi Theta Series, Mod-4 Axial Zeros, Modular Asymptotics, and the Critical Exponent \texorpdfstring{$\beta_c = 1$}{beta\_c = 1}}}
 
 \author{Lluis Eriksson}
 \date{December 2026}
@@ -31,27 +31,27 @@
 \maketitle
 
 \begin{abstract}
-We resolve in full generality a 2011 open conjecture of Anna Vishnyakova from the AIM problem list on stability, hyperbolicity, and zero localization of functions concerning the truncated Jacobi triple-product polynomials
+We prove a 2011 open conjecture of Anna Vishnyakova from the AIM problem list \emph{Stability and hyperbolicity} (Section~8, Conjecture~8.1) concerning the truncated Jacobi triple-product polynomials
 \[
-p_n(z) := \sum_{k=0}^{n} (-1)^k (2k+1)\, z^{k(k+1)} \qquad (n \ge 0).
+p_n(z) := \sum_{k=0}^{n} (-1)^k (2k+1)\, z^{k(k+1)} = q_n(z^2), \qquad q_n(x) := \sum_{k=0}^{n} (-1)^k (2k+1)\, x^{k(k+1)/2}.
 \]
-Whereas the even-degree case was previously observed via Jacobi's classical triple-product specialization $q_\infty(x) = \prod_{j=1}^{\infty}(1-x^j)^3$ for $q_n(x) = \sum_{k=0}^n (-1)^k(2k+1)x^{k(k+1)/2}$, the odd-degree uniqueness statement remained open. We establish four main theorems. First (Theorem~\ref{thm:main1}), for every even $n = 2m \ge 0$, $p_{2m}(z) > 0$ for all $z \in \R$ (zero real zeros); for every odd $n = 2m+1 \ge 1$, $p_{2m+1}(z)$ has exactly two real zeros $\pm \sqrt{x_{2m+1}}$, both simple, with $1/3 = x_1 < x_3 < x_5 < \cdots < 1$. Second (Theorem~\ref{thm:main2}), using a self-contained Poisson summation derivation of Jacobi's modular transformation for $\eta(\tau)^3$, we obtain the sharp two-term asymptotic expansion of $t_{2m+1} := -\log x_{2m+1}$ as $m \to \infty$ and prove that the even-index global minimum $m_{2m} := \min_{z \in \R} p_{2m}(z)$ decays exponentially as $2^{9/4}(1+e^{-\pi})^{-1/2} N^{5/4} e^{-\pi N/2}(1 + O((\log N)^2/N))$ where $N = 2m + 3/2$. Third (Theorem~\ref{thm:main3}), we completely classify the purely imaginary zeros of $p_n(z)$ across all residue classes modulo $4$: for $n \ge 4$, $p_n(z)$ has $(4, 0, 2, 2)$ simple purely imaginary zeros when $n \equiv (0, 1, 2, 3) \pmod 4$ respectively, governed by a two-scale separation between a modular scale $s \sim \pi/(2N)$ and a polynomial scaling limit $\lim_{m\to\infty} p_{4m}(i e^{-\alpha/(32m^2)}) = (1-\alpha)e^{-\alpha/2}$ certified via an exact fourth-order periodic Peano kernel. Fourth (Theorem~\ref{thm:main4}), for the weighted family $p_n^{(\beta)}(z) := \sum_{k=0}^n (-1)^k (2k+1)^\beta z^{k(k+1)}$ ($\beta \in \R$), we prove via a heat-kernel integral representation and Cahen-Mellin inversion that $p_{2m}^{(\beta)}(z) > 0$ for all $m \ge 0$ and $z \in \R$ if and only if $\beta \le 1$, identifying Vishnyakova's exponent $\beta_c = 1$ as the first trivial zero $\betaDir(-1) = 0$ of the Dirichlet beta function.
+We establish four main theorems. First (Theorem~\ref{thm:main1}), for every even $n = 2m \ge 0$, $p_{2m}(z) > 0$ for all $z \in \R$ (zero real zeros); for every odd $n = 2m+1 \ge 1$, $p_{2m+1}(z)$ has exactly two real zeros $\pm \sqrt{x_{2m+1}}$, both simple, with $\frac{1}{3} = x_1 < x_3 < x_5 < \cdots < 1$ and $\lim_{m\to\infty} x_{2m+1} = 1$. Second (Theorem~\ref{thm:main2}), using a self-contained Poisson summation derivation of Jacobi's modular transformation for $\eta(\tau)^3$, we obtain the two-term asymptotic expansion of $t_{2m+1} := -\log x_{2m+1}$ as $m \to \infty$ and prove that the even-index global minimum $m_{2m} := \min_{z \in \R} p_{2m}(z)$ decays exponentially as $2^{9/4}(1+e^{-\pi})^{-1/2} N^{5/4} e^{-\pi N/2}(1 + O((\log N)^2/N))$ where $N = 2m + \frac{3}{2}$, with every global minimizer localized at $t^*_{2m} = \frac{\pi}{N} - \frac{\log(2N)+2\log(1+e^{-\pi})}{2N^2} + O((\log N)^2/N^3)$. Third (Theorem~\ref{thm:main3}), we classify all purely imaginary zeros of $p_n(z)$ across all residue classes modulo $4$: for $n \ge 4$, $p_n(z)$ has $(4, 0, 2, 2)$ simple purely imaginary zeros when $n \equiv (0, 1, 2, 3) \pmod 4$ respectively, governed by a two-scale separation between a modular scale $s \sim \pi/(2N)$ and a polynomial scaling limit $\lim_{m\to\infty} p_{4m}(i e^{-\alpha/(32m^2)}) = (1-\alpha)e^{-\alpha/2}$ proved via an exact fourth-order periodic Peano kernel. Fourth (Theorem~\ref{thm:main4}), for the weighted family $p_n^{(\beta)}(z) := \sum_{k=0}^n (-1)^k (2k+1)^\beta z^{k(k+1)}$ ($\beta \in \R$), we prove via a heat-kernel integral representation and Cahen-Mellin inversion that $p_{2m}^{(\beta)}(z) > 0$ for all $m \ge 0$ and $z \in \R$ if and only if $\beta \le 1$, and moreover $\lim_{m\to\infty} \min_{z\in\R} p_{2m}^{(\beta)}(z) = \betaDir(-\beta) > 0$ for every $\beta < 1$, identifying Vishnyakova's exponent $\beta_c = 1$ as the critical phase transition at the first trivial zero $\betaDir(-1) = 0$ of the Dirichlet beta function.
 \end{abstract}
 
 \section{Introduction and Main Results}
 
-The zero distribution of sections (partial sums) of classical $q$-series and theta functions sits at the intersection of complex analysis, the Laguerre-P\'olya class, and modular forms. Following foundational work of Katkova, Lobova, and Vishnyakova~\cite{KLV2003} on power series whose truncations have controlled zero patterns, Kostov and Shapiro~\cite{KS2012} on partial theta functions, and Andrews and Merca~\cite{AM2012} on truncated Jacobi triple-product expansions, Anna Vishnyakova formulated the following conjecture at the 2011 American Institute of Mathematics (AIM) workshop on \emph{Stability, hyperbolicity, and zero localization of functions}~\cite[Conjecture~8.1]{AIM2011}:
+The zero distribution of sections (partial sums) of classical $q$-series and theta functions sits at the intersection of complex analysis, the Laguerre-P\'olya class, and modular forms. In the wake of foundational work by Katkova, Lobova, and Vishnyakova~\cite{KLV2003} on power series whose Taylor sections have controlled real-zero patterns, the study of partial theta functions $\theta(q,z) = \sum_{k=0}^{\infty} q^{k(k+1)/2} z^k$ (Kostov and Shapiro~\cite{KS2013}) and truncated theta identities (Andrews and Merca~\cite{AM2012}, Guo and Zeng~\cite{GZ2013}, Wang and Yee~\cite{WY2019}) has attracted sustained interest. At the December 2011 American Institute of Mathematics (AIM) workshop on \emph{Stability, hyperbolicity, and zero localization of functions} (organized by P.~Br\"and\'en, G.~Csordas, O.~Holtz, and M.~Tyaglov), Anna Vishnyakova posed the following conjecture, recorded verbatim in Section~8 (\emph{Zeros of specific functions}) of the AIM Problem List \emph{Stability and hyperbolicity}~\cite[Conjecture~8.1]{AIM2011}:
 
 \medskip
 \noindent\textbf{Conjecture (Vishnyakova, AIM 2011, Conjecture~8.1).}
 \emph{Let
 \[
-p_n(z) := \sum_{k=0}^{n} (-1)^k (2k+1)\, z^{k(k+1)} \qquad (n = 2, 3, 4, \dots).
+p_n(z) = \sum_{k=0}^{n} (-1)^k (2k+1)\, z^{k(k+1)}
 \]
-Each $p_n$ has no real zeros for even $n$, and exactly two real zeros for odd $n$.}
+where, $n = 2, 3, 4, \ldots.$ Each $p_n$ has no real zeros for even $n$, and exactly two real zeros for odd $n$.}
 \medskip
 
-Writing $x = z^2 \ge 0$, we have $p_n(z) = q_n(z^2)$, where
+As of December 2026, Conjecture~8.1 remains listed as open on the AIM Problem List (\url{http://aimpl.org/hyperbolicpoly/8/}) with no recorded remarks or published resolution. While the $q$-series literature following Andrews and Merca~\cite{AM2012}, Guo and Zeng~\cite{GZ2013}, and Wang and Yee~\cite{WY2019} established coefficient-level positivity for truncated Jacobi triple-product expansions, and Kostov and Shapiro~\cite{KS2013} analyzed the zero locus of the unweighted partial theta function ($\beta = 0$ below), Vishnyakova's real-zero problem concerns the polynomial evaluation $p_n(z) = q_n(z^2)$, where
 \begin{equation}\label{eq:qn-def}
 q_n(x) := \sum_{k=0}^{n} (-1)^k (2k+1)\, x^{k(k+1)/2}
 \end{equation}
@@ -59,11 +59,11 @@ is the $n$-th partial sum of Jacobi's classical identity~\cite{Jacobi1829} (the 
 \begin{equation}\label{eq:jacobi-prod}
 q_\infty(x) := \sum_{k=0}^{\infty} (-1)^k (2k+1)\, x^{k(k+1)/2} = \prod_{j=1}^{\infty} (1 - x^j)^3, \qquad |x| < 1.
 \end{equation}
-The structural difficulty of Conjecture~8.1 stems from the growing linear weight $(2k+1)$: for $x = e^{-t} \in (0,1)$ with $t$ near $0$, the magnitudes $a_k(t) := (2k+1)e^{-tk(k+1)/2}$ are not monotonic in $k$, but instead unimodal with a peak around $k \asymp t^{-1/2}$. While the positivity of $q_{2m}(x)$ for even $n = 2m$ was previously observed in connection with~\eqref{eq:jacobi-prod} by comparing the finite sum and the alternating tail across overlapping monotonicity thresholds, the odd-$n$ assertion remained open because ruling out multiple positive roots requires controlling the sign of the derivative $\frac{d}{dt} q_{2m+1}(e^{-t})$ across the transition between the increasing-head regime ($t \lesssim n^{-2}$) and the modular-cancellation regime ($t \asymp n^{-1}$).
+The structural subtlety of Conjecture~8.1 arises from two coupled effects of the linear weight $(2k+1)$. First, for $x = e^{-t} \in (0,1)$ with small $t > 0$, the term magnitudes $a_k(t) := (2k+1)e^{-tk(k+1)/2}$ are not monotonic in $k$, but unimodal with a peak near $k \asymp t^{-1/2}$. Second, unlike the unweighted alternating partial theta series ($\beta = 0$), whose $x \to 1^-$ limit is $\frac{1}{2} > 0$, the Jacobi product~\eqref{eq:jacobi-prod} vanishes to infinite order at $x = 1^-$ ($q_\infty(e^{-t}) \sim (2\pi/t)^{3/2} e^{-\pi^2/(2t)}$). Consequently, the global positivity margin of $p_{2m}$ collapses exponentially as $m \to \infty$, and establishing uniqueness and simplicity of the odd-$n$ root requires controlling the sign of $\frac{d}{dt} q_{2m+1}(e^{-t})$ across the transition from the increasing-head regime ($t \lesssim n^{-2}$) to the modular-cancellation regime ($t \asymp n^{-1}$).
 
-In this paper we completely resolve Vishnyakova's conjecture for all $n \ge 0$ (both parities, including $n = 0, 1$), establish the exact modular asymptotics of both the odd-index real zeros and the even-index global minima, extend the real-zero analysis to a complete modulo-$4$ classification of all purely imaginary zeros of $p_n(z)$ (hence all axial zeros $z \in \R \cup i\R$), and prove that Vishnyakova's linear weight $(2k+1)^1$ sits at an exact sharp phase transition $\beta_c = 1$ governed by the Dirichlet beta function.
+In this paper we resolve Vishnyakova's conjecture for all $n \ge 0$ (both parities, including $n = 0, 1$), establish the modular asymptotics of both the odd-index real zeros and the even-index global minima, classify all purely imaginary zeros of $p_n(z)$ across all residue classes modulo $4$ (thereby determining all axial zeros $z \in \R \cup i\R$), and prove that Vishnyakova's weight $(2k+1)^1$ sits at the exact critical exponent $\beta_c = 1$ separating uniform positive spectral gaps ($\beta < 1$) from sign-changing even truncations ($\beta > 1$).
 
-\begin{theorem}[Complete resolution of Vishnyakova's Conjecture~8.1 and strict monotonicity]\label{thm:main1}
+\begin{theorem}[Resolution of Vishnyakova's Conjecture~8.1 and strict monotonicity]\label{thm:main1}
 For every integer $n \ge 0$, let $p_n(z) = q_n(z^2)$ with $q_n$ given by~\eqref{eq:qn-def}.
 \begin{enumerate}
 \item[(a)] \textbf{Even $n = 2m \ge 0$:} $q_{2m}(x) > 0$ for all $x \in [0,\infty)$. Hence $p_{2m}(z)$ has no real zeros.
@@ -99,7 +99,7 @@ r_n(u) := q_n(-u) = \sum_{k=0}^{n} (-1)^{k(k+3)/2} (2k+1)\, u^{k(k+1)/2}.
 \end{equation}
 Because the sign factor $s_k := (-1)^{k(k+3)/2}$ is $4$-periodic with pattern $(+, +, -, -)$, the imaginary zeros exhibit a rich modulo-$4$ bifurcation and a striking two-scale separation.
 
-\begin{theorem}[Complete modulo-$4$ classification of purely imaginary zeros and two-scale asymptotics]\label{thm:main3}
+\begin{theorem}[Modulo-$4$ classification of purely imaginary zeros and two-scale asymptotics]\label{thm:main3}
 For every integer $n \ge 0$, every positive real zero of $r_n(u)$ lies in $(0,1)$ and is simple. More precisely, with $N := n + \tfrac{3}{2}$:
 \begin{enumerate}
 \item[(a)] If $n = 0$ or $n = 4m+1$ ($m \ge 0$), then $r_n(u) > 0$ for all $u \ge 0$, so $p_n(z)$ has $0$ purely imaginary zeros.
@@ -155,10 +155,10 @@ with limit $q_\infty^{(\beta)}(x) := \sum_{k=0}^{\infty} (-1)^k (2k+1)^\beta x^{
 \betaDir(1 - s) = \left(\frac{2}{\pi}\right)^s \sin\!\left(\frac{\pi s}{2}\right) \Gamma(s)\, \betaDir(s).
 \end{equation}
 
-\begin{theorem}[Critical modular exponent $\beta_c = 1$]\label{thm:main4}
+\begin{theorem}[Critical modular exponent $\beta_c = 1$ and limiting minimum trichotomy]\label{thm:main4}
 \leavevmode
 \begin{enumerate}
-\item[(a)] \textbf{Heat-kernel positivity and monotonicity for $\beta < 1$:} For every $\beta < 1$ and every $t > 0$,
+\item[(a)] \textbf{Abel limit, positivity, and monotonicity:} For every $\beta \in \R$, $\lim_{t \to 0^+} q_\infty^{(\beta)}(e^{-t}) = \betaDir(-\beta)$. Moreover, for every $\beta < 1$ and every $t > 0$,
 \begin{equation}\label{eq:heat-kernel}
 q_\infty^{(\beta)}(e^{-t}) = \frac{1}{\Gamma\!\left(\frac{1-\beta}{2}\right)} \int_{0}^{\infty} s^{\frac{1-\beta}{2} - 1} e^{-s}\, q_\infty^{(1)}\!\left(e^{-(t+8s)}\right)\, ds > 0,
 \end{equation}
@@ -169,10 +169,15 @@ and $\frac{d}{dt} q_\infty^{(\beta)}(e^{-t}) > 0$.
 \item[(ii)] $\beta \le 1$.
 \end{enumerate}
 More specifically, for every $\beta > 1$ there exists $x_0(\beta) \in (0,1)$ with $q_\infty^{(\beta)}(x_0(\beta)) < 0$, and consequently $p_{2m}^{(\beta)}(z)$ possesses at least four real zeros for all sufficiently large $m$. For $\beta \ge 2$, the explicit point $x_0 = 2/3^\beta$ satisfies $q_\infty^{(\beta)}(2/3^\beta) \le -529/729 < 0$; for $\beta \in (1,3)$, $\lim_{t \to 0^+} q_\infty^{(\beta)}(e^{-t}) = \betaDir(-\beta) < 0$.
+\item[(c)] \textbf{Uniform spectral gap for $\beta < 1$:} Setting $m_{2m}^{(\beta)} := \min_{z \in \R} p_{2m}^{(\beta)}(z)$, for every $\beta < 1$ we have
+\begin{equation}\label{eq:subcritical-gap}
+\lim_{m \to \infty} m_{2m}^{(\beta)} = \betaDir(-\beta) > 0,
+\end{equation}
+with the strict uniform bound $m_{2m}^{(\beta)} > \betaDir(-\beta)$ for all $m \ge 0$ whenever $0 \le \beta < 1$.
 \end{enumerate}
 \end{theorem}
 
-Thus Vishnyakova's exponent $\beta = 1$ sits precisely at the first trivial zero $\betaDir(-1) = 0$ of the Dirichlet beta function: for $\beta < 1$ the limit at $x \to 1^-$ is the strictly positive constant $\betaDir(-\beta) > 0$; at $\beta = 1$ this algebraic limit vanishes identically and positivity is preserved solely by Jacobi's modular product~\eqref{eq:jacobi-prod}; and for every $\beta > 1$ real positivity of even truncations breaks down.
+Thus Vishnyakova's exponent $\beta = 1$ sits precisely at the first trivial zero $\betaDir(-1) = 0$ of the Dirichlet beta function, producing a sharp trichotomy in the global minimum $m_{2m}^{(\beta)}$: for $\beta < 1$, $m_{2m}^{(\beta)} \to \betaDir(-\beta) > 0$ retains a uniform positive spectral gap; at $\beta = 1$, this algebraic limit vanishes and positivity survives solely via Jacobi's modular product~\eqref{eq:jacobi-prod} with exponential decay $m_{2m}^{(1)} \asymp N^{5/4} e^{-\pi N/2}$; and for every $\beta > 1$, $m_{2m}^{(\beta)} < 0$ for all large $m$.
 
 \section{Proof of Theorem~\ref{thm:main1}: Vishnyakova's Conjecture~8.1}
 
@@ -273,8 +278,9 @@ Subtracting from $1$ produces the exact polynomial cancellation
 \]
 and since $(7n+6)(n+1) = 7n^2 + 13n + 6 > 6(n^2 + n + 2)$ for all $n \ge 1$, we obtain
 \begin{equation}\label{eq:regionB-R-lb}
-\widetilde{R}_n(t) > (2n+3)\, e^{-15/8}\cdot \frac{7n+6}{(2n+3)(n^2+n+2)} = e^{-15/8}\,\frac{7n+6}{n^2+n+2} > \frac{1}{7}\cdot\frac{6}{n+1} = \frac{6}{7(n+1)}.
+a_{n+1}(t) - a_{n+2}(t) > (2n+3)\, e^{-15/8}\cdot \frac{7n+6}{(2n+3)(n^2+n+2)} = e^{-15/8}\,\frac{7n+6}{n^2+n+2} > \frac{6}{7(n+1)}.
 \end{equation}
+Note that~\eqref{eq:regionB-R-lb} depends only on $n \ge 3$ and $t \in [t_*(n), t_d(n)]$, independent of the parity of $n$; for odd $n \ge 3$ it gives $\widetilde{R}_n(t) > a_{n+1}(t) - a_{n+2}(t) > \frac{6}{7(n+1)}$.
 On the other hand, using $1 - u \le e^{-u}$ in~\eqref{eq:jacobi-prod} gives
 \[
 q_\infty(e^{-t}) = \prod_{j=1}^{\infty}(1 - e^{-jt})^3 \le \exp\!\left(-3\sum_{j=1}^{\infty} e^{-jt}\right) = \exp\!\left(-\frac{3}{e^t - 1}\right).
@@ -369,11 +375,11 @@ For each $j \ge 0$, write $k = n + 1 + j$. Since $k + \frac{1}{2} = N + j$, we h
 \[
 \frac{k(k+1)}{2} = \frac{(N+j)^2 - \frac{1}{4}}{2} = \frac{N^2}{2} - \frac{1}{8} + j N + \frac{j^2}{2}, \qquad 2k+1 = 2N + 2j.
 \]
-Hence $T_n(t) = 2N\, e^{t/8}\, e^{-t N^2/2} S$, where $S := \sum_{j=0}^{\infty} (-1)^j \left(1 + \frac{j}{N}\right) e^{-t j N - t j^2/2}$. We compare $S$ term by term with $\sum_{j=0}^{\infty} (-1)^j e^{-\pi j} = \frac{1}{1+e^{-\pi}}$. Since $|t N - \pi| \le \frac{\log N}{N}$ and $t \le \frac{2\pi}{N}$ for $n \ge 10$, split at $J := \lfloor \sqrt{N} \rfloor$. For $1 \le j \le J$, we have $t j N \ge 2 j$ (for large $N$) and $|(tN-\pi)j + tj^2/2| \le \frac{j\log N + \pi j^2}{N}$, so
+Hence $T_n(t) = 2N\, e^{t/8}\, e^{-t N^2/2} S$, where $S := \sum_{j=0}^{\infty} (-1)^j \left(1 + \frac{j}{N}\right) e^{-t j N - t j^2/2}$. We compare $S$ term by term with $\sum_{j=0}^{\infty} (-1)^j e^{-\pi j} = \frac{1}{1+e^{-\pi}}$. For every $n \ge 10$ we have $N = n + \frac{3}{2} \ge \frac{23}{2}$, so $\frac{\log N}{N} \le \frac{\log(11.5)}{11.5} < \frac{1}{4}$. Consequently, $|t N - \pi| \le \frac{\log N}{N} < \frac{1}{4}$ implies $t N > \pi - \frac{1}{4} > 2.8 > 2$ and $t < \frac{\pi + 1/4}{N} < \frac{3.4}{N}$ for all $n \ge 10$. Split at $J := \lfloor \sqrt{N} \rfloor$. For $1 \le j \le J$, we have $t j N \ge 2 j$, $e^{-tjN - tj^2/2} \le e^{-2j}$, and $|(tN-\pi)j + tj^2/2| \le \frac{j\log N + 1.7 j^2}{N} \le 3$ (so $|e^{u} - 1| \le e^3 |u|$ on this range), yielding
 \[
 \sum_{j=1}^{J} \left|\left(1 + \frac{j}{N}\right) e^{-t j N - t j^2/2} - e^{-\pi j}\right| \le O\!\left(\frac{\log N}{N}\right) \sum_{j=1}^{\infty} (j^2 + j) e^{-2j} = O\!\left(\frac{\log N}{N}\right).
 \]
-For $j > J$, both terms are $O(e^{-2\sqrt{N}}) = O(N^{-2})$. This yields $S = \frac{1}{1+e^{-\pi}} + O\!\left(\frac{\log N}{N}\right)$ and proves~\eqref{eq:tail-asym}. For~\eqref{eq:tail-deriv-asym}, note that $b_{n+1+j}(t) = \frac{N^2}{2}\left(1 + \frac{2j}{N} + \frac{j^2 - 1/4}{N^2}\right) a_{n+1+j}(t)$, and the same cutoff at $J = \lfloor \sqrt{N} \rfloor$ bounds the difference from $\frac{N^2}{2} T_n(t)$ by $O(N^{-1}) \cdot \frac{N^2}{2} T_n(t)$.
+For $j > J$, both tails are bounded by $\sum_{j > \sqrt{N}} (1 + \frac{j}{N}) e^{-2j} = O(e^{-2\sqrt{N}}) = O(N^{-2})$. This yields $S = \frac{1}{1+e^{-\pi}} + O\!\left(\frac{\log N}{N}\right)$ for all $n \ge 10$ with an absolute implied constant, proving~\eqref{eq:tail-asym}. For~\eqref{eq:tail-deriv-asym}, note that $b_{n+1+j}(t) = \frac{N^2}{2}\left(1 + \frac{2j}{N} + \frac{j^2 - 1/4}{N^2}\right) a_{n+1+j}(t)$, and the same cutoff at $J = \lfloor \sqrt{N} \rfloor$ bounds the difference from $\frac{N^2}{2} T_n(t)$ by $O(N^{-1}) \cdot \frac{N^2}{2} T_n(t)$ uniformly for all $n \ge 10$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main2}]
@@ -420,22 +426,24 @@ For the matching lower bound and minimizer localization, observe first that for 
 \]
 Similarly, for $t_d(2m) \le t \le t_0 - \frac{4}{N^2}$, monotonicity of $T_{2m}$ gives $q_{2m}(e^{-t}) \ge T_{2m}(t_0 - \frac{4}{N^2}) = e^{2+o(1)} T_{2m}(t_0) > 4 q_\infty(e^{-t_0})$, while on $[t_*(2m), t_d(2m)]$ we have $q_{2m}(e^{-t}) \ge a_{2m+1}(t) - a_{2m+2}(t) > \frac{6}{7(2m+1)} \gg 4 q_\infty(e^{-t_0})$ by~\eqref{eq:regionB-R-lb}. Thus every global minimizer $t^*_{2m}$ lies in $[t_0 - \frac{4}{N^2}, t_0 + \frac{4}{N^2}]$.
 
-For $t = t_0 + \frac{\delta}{N^2}$ with $|\delta| \le 4$, Lemma~\ref{lem:modular-pos} and Lemma~\ref{lem:tail-asym} give
+For $t = t_0 + \frac{\delta}{N^2}$ with $|\delta| \le 4$ (set $I_N := [t_0 - \frac{4}{N^2}, t_0 + \frac{4}{N^2}]$), every $t \in I_N$ satisfies $|t - \frac{\pi}{N}| \le \frac{\log N}{N^2}$ for all sufficiently large $m$. Hence Lemma~\ref{lem:modular-pos} and Lemma~\ref{lem:tail-asym} hold uniformly on $I_N$ and give
 \begin{align*}
 \frac{q_\infty(e^{-t})}{q_\infty(e^{-t_0})} &= \exp\!\left(+\frac{\delta}{2}\right)\left(1 + O\!\left(\frac{(\log N)^2}{N}\right)\right), \\
-\frac{T_{2m}(t)}{T_{2m}(t_0)} &= \exp\!\left(-\frac{\delta}{2}\right)\left(1 + O\!\left(\frac{(\log N)^2}{N}\right)\right).
+\frac{T_{2m}(t)}{T_{2m}(t_0)} &= \exp\!\left(-\frac{\delta}{2}\right)\left(1 + O\!\left(\frac{(\log N)^2}{N}\right)\right),
 \end{align*}
-Since $e^{\delta/2} + e^{-\delta/2} = 2\cosh(\delta/2) \ge 2$ for all $\delta \in \R$, we obtain
+with uniform implied constants on $I_N$. Since $e^{\delta/2} + e^{-\delta/2} = 2\cosh(\delta/2) \ge 2$ for all $\delta \in \R$, we obtain
 \[
 q_{2m}(e^{-t}) \ge 2 q_\infty(e^{-t_0})\left(1 + O\!\left(\frac{(\log N)^2}{N}\right)\right),
 \]
-establishing~\eqref{eq:m2m-asym}. Finally, at any global minimizer $t^*_{2m} = t_0 + \frac{\delta^*}{N^2}$ ($|\delta^*| \le 4$), the stationarity condition $\frac{d}{dt} q_\infty(e^{-t}) = -T'_{2m}(t)$ combined with~\eqref{eq:modular-pos} (which gives $\frac{d}{dt}\log q_\infty(e^{-t}) = \frac{\pi^2}{2t^2} + O(t^{-1}) = \frac{N^2}{2}(1 + O(\frac{\log N}{N}))$) and~\eqref{eq:tail-deriv-asym} yields
-\begin{align*}
-\exp(\delta^*) &= \frac{q_\infty(e^{-t^*_{2m}})}{T_{2m}(t^*_{2m})}\left(1 + O\!\left(\frac{(\log N)^2}{N}\right)\right) \\
-&= \frac{-T'_{2m}(t^*_{2m}) / T_{2m}(t^*_{2m})}{\frac{d}{dt}\log q_\infty(e^{-t})\big|_{t=t^*_{2m}}}\left(1 + O\!\left(\frac{(\log N)^2}{N}\right)\right)
-= 1 + O\!\left(\frac{(\log N)^2}{N}\right).
-\end{align*}
-Hence $\delta^* = O\!\left(\frac{(\log N)^2}{N}\right)$, proving $t^*_{2m} = t_0 + O\!\left(\frac{(\log N)^2}{N^3}\right) = \frac{\pi}{N} - \frac{L_N}{N^2} + O\!\left(\frac{(\log N)^2}{N^3}\right)$.
+establishing~\eqref{eq:m2m-asym}. Finally, let $t^*_{2m} = t_0 + \frac{\delta^*}{N^2} \in I_N$ be any global minimizer of $q_{2m}(e^{-t})$. Because $t^*_{2m}$ lies in the interior of $I_N$ (the boundary values at $t_0 \pm \frac{4}{N^2}$ exceed $4 q_\infty(e^{-t_0}) > 2 q_\infty(e^{-t_0}) \ge m_{2m}$), stationarity $\frac{d}{dt} q_{2m}(e^{-t})\big|_{t^*_{2m}} = 0$ holds and reads
+\[
+q_\infty(e^{-t^*_{2m}})\cdot \left.\frac{d}{dt}\log q_\infty(e^{-t})\right|_{t=t^*_{2m}} = -T'_{2m}(t^*_{2m}) = T_{2m}(t^*_{2m})\cdot \frac{-T'_{2m}(t^*_{2m})}{T_{2m}(t^*_{2m})}.
+\]
+Differentiating the logarithm of~\eqref{eq:modular-pos} uniformly on $I_N$ (where $t = \frac{\pi}{N}(1 + O(\frac{\log N}{N}))$ and $e^{-4\pi^2/t} = O(e^{-4\pi N})$) gives
+\[
+\frac{d}{dt}\log q_\infty(e^{-t}) = \frac{\pi^2}{2t^2} - \frac{3}{2t} + \frac{1}{8} + O(N^2 e^{-4\pi N}) = \frac{N^2}{2}\!\left(1 + O\!\left(\frac{\log N}{N}\right)\right),
+\]
+while~\eqref{eq:tail-deriv-asym} gives $-T'_{2m}(t)/T_{2m}(t) = \frac{N^2}{2}(1 + O(N^{-1}))$ uniformly on $I_N$. Taking the ratio yields $q_\infty(e^{-t^*_{2m}})/T_{2m}(t^*_{2m}) = 1 + O(\frac{\log N}{N})$. On the other hand, dividing the two uniform expansions above (using $q_\infty(e^{-t_0}) = T_{2m}(t_0)$) gives $q_\infty(e^{-t^*_{2m}})/T_{2m}(t^*_{2m}) = e^{\delta^*}(1 + O(\frac{(\log N)^2}{N}))$. Comparing the two expressions forces $e^{\delta^*} = 1 + O(\frac{(\log N)^2}{N})$, hence $\delta^* = O(\frac{(\log N)^2}{N})$ and $t^*_{2m} = t_0 + O(\frac{(\log N)^2}{N^3}) = \frac{\pi}{N} - \frac{L_N}{N^2} + O(\frac{(\log N)^2}{N^3})$.
 \end{proof}
 
 Table~\ref{tab:asym} illustrates the sharp agreement between the exact 120-digit values of $t_{2m+1}$ and $m_{2m}$ and the modular predictions of Theorem~\ref{thm:main2}.
@@ -472,7 +480,7 @@ For every integer $m \ge 0$:
 \begin{proof}
 Set $c_k(u) := (2k+1) u^{T_k}$ with $T_k = k(k+1)/2$. For any $u \ge 1$, the first differences $\Delta_k(u) := c_{k+1}(u) - c_k(u)$ are strictly positive and non-decreasing in $k$, because
 \[
-\Delta_{k+1}(u) - \Delta_k(u) = (2k+5)(u^{T_{k+2}} - u^{T_{k+1}}) - (2k+1)(u^{T_{k+1}} - u^{T_k}) + 2(u^{T_{k+1}} - u^{T_k}) \ge 0
+\Delta_{k+1}(u) - \Delta_k(u) = (2k+5)(u^{T_{k+2}} - u^{T_{k+1}}) - (2k+1)(u^{T_{k+1}} - u^{T_k}) \ge 0
 \]
 using $T_{k+2} - T_{k+1} = k+2 > k+1 = T_{k+1} - T_k$ and $u \ge 1$.
 Now define the length-$2$ blocks $\widetilde{B}_j(u) := c_{2j}(u) + c_{2j+1}(u)$, which are strictly increasing in $j$ with $\widetilde{B}_{j+1}(u) - \widetilde{B}_j(u) \ge 8$.
@@ -598,20 +606,20 @@ Then $\max_{v \in [-2,2]} |P_3(v)| = \frac{11}{48}$, and for every $C^4$ functio
 \bigl[G(u+2) - G(u-2)\bigr] - \bigl[G(u+\tfrac{3}{2}) + G(u+\tfrac{1}{2}) - G(u-\tfrac{1}{2}) - G(u-\tfrac{3}{2})\bigr] \\
 = \frac{3}{8}\bigl(G''(u+2) - G''(u-2)\bigr) - \int_{-2}^{2} P_3(v)\, G^{(4)}(u+v)\, dv.
 \end{multline}
-Consequently, letting $P_{3,\mathrm{per}}$ denote the $4$-periodic extension of $P_3$ from $[-2,2]$ to $\R$ and $\widetilde{P}_{3,\mathrm{per}}(t) := P_{3,\mathrm{per}}(t - 2)$:
+Consequently, letting $P_{3,\mathrm{per}}$ denote the $4$-periodic extension of $P_3$ from $[-2,2]$ to $\R$ (which satisfies $P_{3,\mathrm{per}}(t - 2) = -P_{3,\mathrm{per}}(t)$ for all $t \in \R$):
 \begin{align}
-e^{-s/8} r_{4m}(e^{-s}) &= G_s(4m + \tfrac{1}{2}) - G_s(4m) + \frac{3}{8} G_s''(4m) - \int_{0}^{4m} P_{3,\mathrm{per}}(t)\, G_s^{(4)}(t)\, dt, \label{eq:peano-4m} \\
-e^{-s/8} r_{4m+2}(e^{-s}) &= G_s(4m+2) - G_s(4m + \tfrac{5}{2}) - \frac{3}{8} G_s''(4m+2) + \int_{0}^{4m+2} \widetilde{P}_{3,\mathrm{per}}(t)\, G_s^{(4)}(t)\, dt. \label{eq:peano-4m2}
+e^{-s/8} r_{4m}(e^{-s}) &= G_s(4m + \tfrac{1}{2}) - G_s(4m) + \frac{3}{8} G_s''(4m) + \int_{0}^{4m} P_{3,\mathrm{per}}(t)\, G_s^{(4)}(t)\, dt, \label{eq:peano-4m} \\
+e^{-s/8} r_{4m+2}(e^{-s}) &= G_s(4m+2) - G_s(4m + \tfrac{5}{2}) - \frac{3}{8} G_s''(4m+2) + \int_{0}^{4m+2} P_{3,\mathrm{per}}(t)\, G_s^{(4)}(t)\, dt. \label{eq:peano-4m2}
 \end{align}
 Moreover, the $L^1$ norms of $G_1^{(4)}(y) = 2y(y^4 - 10y^2 + 15)e^{-y^2/2}$ and $F_1^{(4)}(y) = y(y^6 - 18y^4 + 75y^2 - 60)e^{-y^2/2}$ satisfy
 \begin{equation}\label{eq:C4-D4-bounds}
 C_4 := \int_{0}^{\infty} |G_1^{(4)}(y)|\, dy < 15, \qquad D_4 := \int_{0}^{\infty} |F_1^{(4)}(y)|\, dy < 28,
 \end{equation}
-so $\frac{11}{48} C_4 < \frac{55}{16}$ and $\frac{11}{48} D_4 < \frac{77}{12}$.
+and $\sup_{y \ge 0} |F_1'''(y)| < 8$, so $\frac{11}{48} C_4 < \frac{55}{16}$ and $\frac{11}{48} D_4 < \frac{77}{12}$.
 \end{lemma}
 
 \begin{proof}
-Write $w(v) := \mathbf{1}_{[-3/2, 3/2]}(v) + \mathbf{1}_{[-1/2, 1/2]}(v)$ on $[-2,2]$. By the fundamental theorem of calculus, the left-hand side of~\eqref{eq:peano-block} equals $\int_{-2}^{2} (1 - w(v))\, G'(u+v)\, dv$. Define $P_1(v) := \int_{-2}^{v}(1 - w(\tau))\, d\tau$ (odd, vanishing at $\pm 2$) and $P_2(v) := \int_{-2}^{v} P_1(\tau)\, d\tau$ (even, nonnegative, vanishing at $\pm 2$, with $\int_{-2}^{2} P_2(v)\, dv = \frac{3}{2}$). Direct integration verifies $P_3(v) = \int_{-2}^{v}(P_2(\tau) - \frac{3}{8})\, d\tau$, so $P_3$ is odd, vanishes at $\pm 2$ and $0$, and attains its extremum $-\frac{11}{48}$ at $v = -1$. Three integrations by parts give
+Write $w(v) := \mathbf{1}_{[-3/2, 3/2]}(v) + \mathbf{1}_{[-1/2, 1/2]}(v)$ on $[-2,2]$. By the fundamental theorem of calculus, the left-hand side of~\eqref{eq:peano-block} equals $\int_{-2}^{2} (1 - w(v))\, G'(u+v)\, dv$. Define $P_1(v) := \int_{-2}^{v}(1 - w(\tau))\, d\tau$ (odd, vanishing at $\pm 2$) and $P_2(v) := \int_{-2}^{v} P_1(\tau)\, d\tau$ (even, nonnegative, vanishing at $\pm 2$, with $\int_{-2}^{2} P_2(v)\, dv = \frac{3}{2}$). Direct integration verifies $P_3(v) = \int_{-2}^{v}(P_2(\tau) - \frac{3}{8})\, d\tau$, so $P_3$ is odd, vanishes at $\pm 2$ and $0$, is symmetric about $v = -1$ on $[-2, 0]$ (i.e.\ $P_3(-2 - v) = P_3(v)$ for $v \in [-2,0]$, whence $P_{3,\mathrm{per}}(t - 2) = -P_{3,\mathrm{per}}(t)$ on $\R$), and attains its extremum $-\frac{11}{48}$ at $v = -1$. Three integrations by parts give
 \begin{align*}
 \int_{-2}^{2} (1 - w(v))\, G'(u+v)\, dv
 &= -\int_{-2}^{2} P_1(v)\, G''(u+v)\, dv = \int_{-2}^{2} P_2(v)\, G'''(u+v)\, dv \\
@@ -619,22 +627,57 @@ Write $w(v) := \mathbf{1}_{[-3/2, 3/2]}(v) + \mathbf{1}_{[-1/2, 1/2]}(v)$ on $[-
 \end{align*}
 proving~\eqref{eq:peano-block}.
 
-To obtain~\eqref{eq:peano-4m}, sum~\eqref{eq:peano-block} over $u = 4r + 2$ for $r = 0, \dots, m-1$ (using $G_s(0) = G_s''(0) = 0$) and add $G_s(4m+\frac{1}{2})$. To obtain~\eqref{eq:peano-4m2}, note that because $G_s$ is odd, applying~\eqref{eq:peano-block} at $u = 0$ and dividing by $2$ gives
+To obtain~\eqref{eq:peano-4m}, rearrange~\eqref{eq:peano-block} at $u = 4r + 2$ ($r = 0, \dots, m-1$) to isolate $G_s(4r+\frac{1}{2}) + G_s(4r+\frac{3}{2}) - G_s(4r+\frac{5}{2}) - G_s(4r+\frac{7}{2})$, use $-\int_{-2}^{2} P_3(v) G_s^{(4)}(4r+2+v)\, dv = -\int_{4r}^{4r+4} P_{3,\mathrm{per}}(t-2) G_s^{(4)}(t)\, dt = +\int_{4r}^{4r+4} P_{3,\mathrm{per}}(t) G_s^{(4)}(t)\, dt$, sum over $r = 0, \dots, m-1$ (using $G_s(0) = G_s''(0) = 0$), and add $G_s(4m+\frac{1}{2})$. To obtain~\eqref{eq:peano-4m2}, note that because $G_s$ is odd, applying~\eqref{eq:peano-block} at $u = 0$ and dividing by $2$ gives
 \[
 G_s(\tfrac{1}{2}) + G_s(\tfrac{3}{2}) = G_s(2) - \frac{3}{8} G_s''(2) + \int_{0}^{2} P_3(v)\, G_s^{(4)}(v)\, dv.
 \]
-Adding the telescoped sum of~\eqref{eq:peano-block} over $u = 4r + 4$ ($r = 0, \dots, m-1$) cancels both $G_s(2)$ and $\frac{3}{8}G_s''(2)$, yielding~\eqref{eq:peano-4m2}.
+For $r = 0, \dots, m-1$, applying~\eqref{eq:peano-block} at $u = 4r + 4$ gives $-[G_s(4r+\frac{5}{2}) + G_s(4r+\frac{7}{2}) - G_s(4r+\frac{9}{2}) - G_s(4r+\frac{11}{2})] = [G_s(4r+6) - G_s(4r+2)] - \frac{3}{8}[G_s''(4r+6) - G_s''(4r+2)] + \int_{4r+2}^{4r+6} P_{3,\mathrm{per}}(t) G_s^{(4)}(t)\, dt$. Summing over $r = 0, \dots, m-1$ cancels $G_s(2)$ and $\frac{3}{8} G_s''(2)$, and subtracting $G_s(4m + \frac{5}{2})$ yields~\eqref{eq:peano-4m2}.
 
-Finally, $G_1^{(4)}(y)$ vanishes on $(0,\infty)$ only at $y_1 = \sqrt{5-\sqrt{10}}$ and $y_2 = \sqrt{5+\sqrt{10}}$, so integrating by sign using the antiderivative $G_1'''(y) = 2(-y^4 + 6y^2 - 3)e^{-y^2/2}$ gives $C_4 = 6 + 2 G_1'''(y_1) - 2 G_1'''(y_2) = 14.814388\ldots < 15$. Likewise $F_1^{(4)}(y)$ vanishes at $y_a < y_b < y_c$ corresponding to the three roots of $u^3 - 18u^2 + 75u - 60 = 0$ in $(1, 1.1)$, $(4.5, 4.7)$, and $(12, 13)$, giving $D_4 = 6 - 2 F_1'''(y_a) + 2 F_1'''(y_b) - 2 F_1'''(y_c) = 27.445253\ldots < 28$ (both bounds certified by exact rational interval arithmetic in \texttt{verify/verify\_zero\_float.py}).
+Finally, $G_1^{(4)}(y)$ vanishes on $(0,\infty)$ only at $y_1 = \sqrt{5-\sqrt{10}}$ and $y_2 = \sqrt{5+\sqrt{10}}$, so integrating by sign using the antiderivative $G_1'''(y) = 2(-y^4 + 6y^2 - 3)e^{-y^2/2}$ gives $C_4 = 6 + 2 G_1'''(y_1) - 2 G_1'''(y_2) = 14.814388\ldots < 15$. Likewise, $F_1'''(y) = (6 - 27y^2 + 12y^4 - y^6)e^{-y^2/2}$ satisfies $F_1'''(0) = 6$, $\lim_{y\to\infty} F_1'''(y) = 0$, and $F_1^{(4)}(y) = y\, Q(y^2) e^{-y^2/2}$ where $Q(u) := u^3 - 18u^2 + 75u - 60$. Direct rational evaluation checks sign changes of $Q$ on the three disjoint intervals:
+\begin{align*}
+Q(1.048) < 0 < Q(1.049) &\implies u_a = y_a^2 \in (1.048, 1.049), \\
+Q(4.653) > 0 > Q(4.654) &\implies u_b = y_b^2 \in (4.653, 4.654), \\
+Q(12.298) < 0 < Q(12.299) &\implies u_c = y_c^2 \in (12.298, 12.299).
+\end{align*}
+Bounding $p_F(u) := 6 - 27u + 12u^2 - u^3$ and $e^{-u/2}$ by endpoint monotonicity on each bracket yields $-6.10 < F_1'''(y_a) < 0$, $0 < F_1'''(y_b) < 3.87$, and $-0.80 < F_1'''(y_c) < 0$. Hence $\sup_{y \ge 0} |F_1'''(y)| \le \max(6, 6.10, 3.87, 0.80) < 6.10 < 8$, and integrating $|F_1^{(4)}|$ by sign gives
+\[
+D_4 = 6 - 2 F_1'''(y_a) + 2 F_1'''(y_b) - 2 F_1'''(y_c) < 6 + 2(6.10 + 3.87 + 0.80) = 27.54 < 28.
+\]
+All inequalities above are independently verified via exact rational interval arithmetic in \path{verify/verify_zero_float.py}.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main3}(b), (d), and (e)]
-First note that for any $n \in \{4m, 4m+2\}$ ($n \ge 12$), scaling $y = \sqrt{s}\, t$ in Lemma~\ref{lem:peano} gives
+\begin{lemma}[Sharp asymptotic of the period-$4$ tail near $s = \pi/(2N)$]\label{lem:mod4-tail}
+Let $n \ge 12$, $N := n + \tfrac{3}{2}$, and let $s > 0$ satisfy $|s - \frac{\pi}{2N}| \le \frac{\log N}{N^2}$. Set $x_\pi := e^{-\pi/2}$ and define the tail sum
+\[
+\mathcal{T}_n(s) := \sum_{j=0}^{\infty} s_{n+1+j}\, a_{n+1+j}(s), \qquad s_k := (-1)^{k(k+3)/2}.
+\]
+Then, with absolute implied constants independent of $n \ge 12$ and $s$ in this range:
+\begin{align}
+\mathcal{T}_{4m+3}(s) &= 2N\, e^{s/8}\, e^{-s N^2/2}\left(\frac{1 + x_\pi}{1 + x_\pi^2} + O\!\left(\frac{\log N}{N}\right)\right) & (n = 4m+3 \ge 15), \label{eq:mod4-tail-3} \\
+\mathcal{T}_{4m}(s) &= 2N\, e^{s/8}\, e^{-s N^2/2}\left(\frac{1 - x_\pi}{1 + x_\pi^2} + O\!\left(\frac{\log N}{N}\right)\right) & (n = 4m \ge 12). \label{eq:mod4-tail-0}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Writing $k = n + 1 + j$ ($j \ge 0$), we have $k + \frac{1}{2} = N + j$, $2k+1 = 2N(1 + \frac{j}{N})$, and $\frac{k(k+1)}{2} = \frac{N^2}{2} - \frac{1}{8} + j N + \frac{j^2}{2}$, so $\mathcal{T}_n(s) = 2N\, e^{s/8}\, e^{-s N^2/2}\, \mathcal{S}_n$, where
+\[
+\mathcal{S}_n := \sum_{j=0}^{\infty} s_{n+1+j}\left(1 + \frac{j}{N}\right) e^{-s j N - s j^2/2}.
+\]
+For every $n \ge 12$ we have $N \ge \frac{27}{2}$, so $\frac{\log N}{N} \le \frac{\log(13.5)}{13.5} < \frac{1}{5}$. Thus $|s N - \frac{\pi}{2}| \le \frac{\log N}{N} < \frac{1}{5}$ implies $s N > \frac{\pi}{2} - \frac{1}{5} > \frac{5}{4}$ and $s < \frac{\pi/2 + 1/5}{N} < \frac{2}{N}$ for all $n \ge 12$.
+Notice that the $4$-periodic sequence $\sigma_j := s_{n+1+j}$ has pattern $(+, +, -, -)$ for $n = 4m+3$ (giving $\sum_{j=0}^{\infty} \sigma_j x_\pi^j = (1 + x_\pi)\sum_{r=0}^{\infty}(-x_\pi^2)^r = \frac{1 + x_\pi}{1 + x_\pi^2}$) and pattern $(+, -, -, +)$ for $n = 4m$ (giving $\sum_{j=0}^{\infty} \sigma_j x_\pi^j = (1 - x_\pi)\sum_{r=0}^{\infty}(-x_\pi^2)^r = \frac{1 - x_\pi}{1 + x_\pi^2}$). Splitting at $J := \lfloor \sqrt{N} \rfloor$, for $1 \le j \le J$ we have $s j N > \frac{5}{4} j$ and $|(s N - \frac{\pi}{2}) j + s j^2/2| \le \frac{j \log N + j^2}{N} \le 2$, so
+\[
+\sum_{j=1}^{J} \left|\left(1 + \frac{j}{N}\right) e^{-s j N - s j^2/2} - e^{-\frac{\pi}{2} j}\right| \le O\!\left(\frac{\log N}{N}\right) \sum_{j=1}^{\infty}(j^2 + j) e^{-\frac{5}{4} j} = O\!\left(\frac{\log N}{N}\right).
+\]
+For $j > J$, both tails are bounded by $\sum_{j > \sqrt{N}} (1 + \frac{j}{N}) e^{-\frac{5}{4} j} = O(e^{-\frac{5}{4}\sqrt{N}}) = O(N^{-2})$. Combining both parts establishes~\eqref{eq:mod4-tail-3} and~\eqref{eq:mod4-tail-0}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main3}(b), (d), (e) and modular asymptotics]
+For any $n \in \{4m, 4m+2\}$ ($n \ge 12$), scaling $y = \sqrt{s}\, t$ in Lemma~\ref{lem:peano} gives
 \[
 \left|\int_{0}^{n} P_{3,\mathrm{per}}(t)\, G_s^{(4)}(t)\, dt\right| \le \frac{11}{48} C_4\, s < \frac{55}{16}\, s, \qquad
-\left|\int_{0}^{n} P_{3,\mathrm{per}}(t)\, F_s^{(4)}(t)\, dt\right| \le \frac{11}{48} D_4 < \frac{77}{12},
+\left|\int_{0}^{n} P_{3,\mathrm{per}}(t)\, F_s^{(4)}(t)\, dt\right| \le \frac{11}{48} D_4 < \frac{77}{12}.
 \]
-and the same bounds hold for $\widetilde{P}_{3,\mathrm{per}}$. By Taylor's theorem on $[n, n+\frac{1}{2}]$, setting $\alpha := s n^2$,
+By Taylor's theorem on $[n, n+\frac{1}{2}]$, setting $\alpha := s n^2$,
 \begin{align}
 G_s(n+\tfrac{1}{2}) - G_s(n) + \frac{3}{8} G_s''(n)
 &= \frac{1}{2} G_s'(n) + \frac{1}{2} G_s''(n) + \frac{1}{48} G_s'''(\xi) \nonumber \\
@@ -645,9 +688,9 @@ where $|\frac{1}{48} G_s'''(\xi)| \le \frac{3 s}{24} = \frac{s}{8}$ (since $|{-y
 We now prove the exact root counts for $n = 4m \ge 16$ and $n = 4m+2 \ge 14$. Write $A_{4m}(s) := e^{-s/8} r_{4m}(e^{-s})$ and $A_{4m+2}(s) := e^{-s/8} r_{4m+2}(e^{-s})$, so $\frac{d}{ds} r_n(e^{-s}) = e^{s/8}(A'_n(s) + \frac{1}{8} A_n(s))$.
 
 \emph{Step 1 (Small $s \in [0, 2/n^2]$, $\alpha \in [0, 2]$, valid for all $n \ge 12$).}
-Differentiating~\eqref{eq:peano-4m} with respect to $s$ and applying Taylor's theorem to $F_s(n+\frac{1}{2}) - F_s(n)$ gives
+Differentiating~\eqref{eq:peano-4m} with respect to $s$ (using $\partial_s G_s = -F_s$) and applying Taylor's theorem to $F_s(n+\frac{1}{2}) - F_s(n)$ gives
 \[
-A'_{4m}(s) = -\frac{1}{2} F_s'(n) - \frac{1}{2} F_s''(n) - \frac{1}{48} F_s'''(\xi) + \int_{0}^{n} P_{3,\mathrm{per}}(t)\, F_s^{(4)}(t)\, dt.
+A'_{4m}(s) = -\frac{1}{2} F_s'(n) - \frac{1}{2} F_s''(n) - \frac{1}{48} F_s'''(\xi) - \int_{0}^{n} P_{3,\mathrm{per}}(t)\, F_s^{(4)}(t)\, dt.
 \]
 For $\alpha = s n^2 \in [0, 2]$:
 \begin{itemize}
@@ -706,20 +749,59 @@ f_u(\gamma) \ge f_3\!\left(\frac{13}{2}\right) = \left(\frac{169}{4} - \frac{91}
 giving $H_s''(u) > 0$. Hence $u \mapsto -H_s'(u)$ is strictly positive and strictly decreasing on $[n + \frac{3}{2}, \infty)$, so $e_j(s) = -e^{s/8}\int_{n+1+2j+1/2}^{n+2+2j+1/2} H_s'(u)\, du$ is strictly positive and strictly decreasing in $j \ge 0$. Combining Leibniz's test with Lemma~\ref{lem:self-dual}(a) gives $\frac{d}{ds} r_{4m}(e^{-s}) > 0$ on $[\frac{13}{2(n+1)^2}, \frac{4}{5}]$. Since $r_{4m}(e^{-s}) < 0$ at $s = \frac{13}{2(n+1)^2}$ (Step~2) and $r_{4m}(e^{-s}) > 0$ on $[\frac{4}{5}, \infty)$ (Lemma~\ref{lem:self-dual}(b)), $r_{4m}(e^{-s})$ has a unique (and simple) zero $s_{4m}^{(1)} \in (\frac{13}{2(n+1)^2}, \frac{4}{5})$.
 
 \emph{Step 4 (Finite base cases and modular asymptotics).}
-The remaining finite base cases $n \in \{2, 6, 10\}$ (for $4m+2$) and $n \in \{4, 8, 12\}$ (for $4m$) are certified with exact integer Vincent-Descartes root isolation in \texttt{verify/verify\_zero\_float.py} (zero floating-point arithmetic), confirming $1$ simple root in $(0,1)$ for $n \in \{2, 6, 10\}$ and $2$ simple roots in $(0,1)$ for $n \in \{4, 8, 12\}$, and $0$ roots in $[1,\infty)$.
+For the remaining base cases $n \in \{2, 4, 6, 8, 10, 12\}$, recall that $r_n(u) \ne 0$ for all $u \ge 1$ by Lemma~\ref{lem:rn-ge1}(b). For $n = 2$, $r_2(u) = 1 + 3u - 5u^3$ has $1$ sign variation in its coefficients, so Descartes' rule of signs immediately yields $1$ simple root in $(0,1)$. For $n = 4$, $r_4(u) = 1 + 3u - 5u^3 - 7u^6 + 9u^{10}$ has $2$ sign variations, with $r_4(0) = 1 > 0$, $r_4(7/8) < -\frac{1}{3} < 0$, and $r_4(1) = 1 > 0$, immediately yielding $2$ simple roots in $(0,1)$. For $n \in \{6, 8, 10, 12\}$ (and uniformly for $n = 2, 4$), Table~\ref{tab:vd-base} records exact dyadic Vincent-Descartes partitions $0 = a_0 < a_1 < \cdots < a_\ell = 1$ (with $r_n(a_j) \ne 0$ at every node) such that on every subinterval $(a_{j-1}, a_j)$ the M\"obius-transformed integer polynomial $Q_{a_{j-1}, a_j}(t) := (t+1)^{\deg r_n} r_n\!\left(\frac{a_{j-1} t + a_j}{t+1}\right)$ has sign-variation count $V \in \{0, 1\}$ (certifying $0$ roots if $V = 0$ and exactly $1$ simple root if $V = 1$), together with $V(r_n(1 + t)) = 0$ on $(1,\infty)$. All entries are verified in exact integer arithmetic (zero floating-point operations) in \texttt{verify/verify\_zero\_float.py}.
 
-Finally, for the modular zeros $s_{4m+3}$ and $s_{4m}^{(1)}$ near $s = \frac{\pi}{2N}$ ($N = n + \frac{3}{2}$), expanding the tail in powers of $x_\pi := e^{-\pi/2}$ gives
+\begin{table}[ht]
+\centering
+\caption{Exact Vincent-Descartes root-isolation certificates for $r_n(u)$ ($n \in \{2,4,6,8,10,12\}$). Each subinterval $(a,b)$ is annotated with the Descartes sign-variation count $V \in \{0,1\}$ of the M\"obius transform $Q_{a,b}(t)$; every polynomial also satisfies $V(r_n(1+t)) = 0$ on $(1,\infty)$.}
+\label{tab:vd-base}
+\begin{tabular}{@{}rcccl@{}}
+\toprule
+$n$ & $\deg r_n$ & Roots in $(0,1)$ & $V(r_n(1+t))$ & Dyadic partition of $(0,1)$ and counts $V$ \\
+\midrule
+$2$ & $3$ & $1$ (simple) & $0$ & $(0,1)\!: 1$ \\
+$4$ & $10$ & $2$ (simple) & $0$ & $(0,\tfrac{3}{4})\!: 0,\ (\tfrac{3}{4},\tfrac{7}{8})\!: 1,\ (\tfrac{7}{8},1)\!: 1$ \\
+$6$ & $21$ & $1$ (simple) & $0$ & $(0,\tfrac{3}{4})\!: 0,\ (\tfrac{3}{4},1)\!: 1$ \\
+$8$ & $36$ & $2$ (simple) & $0$ & $(0,\tfrac{3}{4})\!: 0,\ (\tfrac{3}{4},\tfrac{7}{8})\!: 1,\ (\tfrac{7}{8},1)\!: 1$ \\
+$10$ & $55$ & $1$ (simple) & $0$ & $(0,\tfrac{3}{4})\!: 0,\ (\tfrac{3}{4},1)\!: 1$ \\
+$12$ & $78$ & $2$ (simple) & $0$ & $(0,\tfrac{7}{8})\!: 0,\ (\tfrac{7}{8},\tfrac{15}{16})\!: 1,\ (\tfrac{15}{16},1)\!: 1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, we prove the two-term modular asymptotics for $s_{4m+3}$ in Part~(c) and $s_{4m}^{(1)}$ in Part~(d). Fix either $n = 4m+3$ (with $\kappa_n := \frac{1 + x_\pi}{1 + x_\pi^2}$, $c := c_3 = \log \kappa_n$) or $n = 4m$ (with $\kappa_n := \frac{1 - x_\pi}{1 + x_\pi^2}$, $c := c_0 = \log \kappa_n$), where $x_\pi = e^{-\pi/2}$. In both cases $r_n(e^{-s}) = q_\infty(-e^{-s}) - \mathcal{T}_n(s)$ with $\mathcal{T}_n(s) > 0$. Set $M_N := \frac{1}{2}\log(2N) - c$ and test the bracketing points
+\[
+s_\pm := \frac{\pi}{2N} - \frac{M_N}{N^2} \pm \frac{C (\log N)^2}{N^3}
+\]
+for a large absolute constant $C > 0$. For all sufficiently large $m$, both $s_\pm$ lie in $(\frac{13}{2(n+1)^2}, \frac{4}{5})$ (and in $(s_d(n), \frac{4}{5})$ for $n = 4m+3$) and satisfy $|s_\pm - \frac{\pi}{2N}| \le \frac{\log N}{N^2}$. By Lemma~\ref{lem:self-dual} (noting $w = e^{-\pi^2/s} = O(e^{-2\pi N})$, so $q_\infty(-w) = 1 + O(e^{-2\pi N})$) and Lemma~\ref{lem:mod4-tail},
+\[
+\log\frac{q_\infty(-e^{-s})}{\mathcal{T}_n(s)} = \frac{3}{2}\log\!\left(\frac{\pi}{s}\right) - \log(2N) - \log \kappa_n - \frac{\pi^2}{8 s} + \frac{s N^2}{2} + O\!\left(\frac{\log N}{N}\right).
+\]
+Writing $s = \frac{\pi}{2N}(1 - \delta)$ with $\delta = \frac{2 M_N}{\pi N} \mp \frac{2 C (\log N)^2}{\pi N^2} = O(\frac{\log N}{N})$, we expand
 \begin{align*}
-\sum_{j=0}^{\infty} s_{4m+4+j}\, a_{4m+4+j}(s) &= 2N\, e^{s/8} e^{-s N^2/2}\left(\frac{1 + x_\pi}{1 + x_\pi^2} + O\!\left(\frac{\log N}{N}\right)\right), \\
-\sum_{j=0}^{\infty} s_{4m+1+j}\, a_{4m+1+j}(s) &= 2N\, e^{s/8} e^{-s N^2/2}\left(\frac{1 - x_\pi}{1 + x_\pi^2} + O\!\left(\frac{\log N}{N}\right)\right),
+\frac{3}{2}\log\!\left(\frac{\pi}{s}\right) - \log(2N) - c &= \frac{1}{2}\log(2N) - c + \frac{3}{2}\delta + O(\delta^2) = M_N + O\!\left(\frac{\log N}{N}\right), \\
+-\frac{\pi^2}{8s} + \frac{s N^2}{2} &= -\frac{\pi N}{4}\left(\frac{1}{1-\delta} - (1-\delta)\right) = -\frac{\pi N}{2}\delta - \frac{\pi N}{4}\delta^2 + O(N \delta^3).
 \end{align*}
-using $1 + x - x^2 - x^3 + \cdots = \frac{1+x}{1+x^2}$ and $1 - x - x^2 + x^3 + \cdots = \frac{1-x}{1+x^2}$. Equating with~\eqref{eq:self-dual} and applying the same two-sided IVT bracket as in Theorem~\ref{thm:main2}(a) yields the stated two-term formulas for $s_{4m+3}$ and $s_{4m}^{(1)}$.
+Since $\frac{\pi N}{2}\delta = M_N \mp \frac{C(\log N)^2}{N}$ and $\frac{\pi N}{4}\delta^2 = O\!\left(\frac{(\log N)^2}{N}\right)$, we obtain
+\[
+\log\frac{q_\infty(-e^{-s_\pm})}{\mathcal{T}_n(s_\pm)} = \pm \frac{C(\log N)^2}{N} + O\!\left(\frac{(\log N)^2}{N}\right).
+\]
+Choosing $C$ larger than the absolute implied constant yields $r_n(e^{-s_-}) < 0 < r_n(e^{-s_+})$. Since $r_n(e^{-s})$ has a unique zero in $(\frac{13}{2(n+1)^2}, \frac{4}{5})$ (for $n = 4m$, Step~3) and a unique zero in $(s_d(n), \frac{4}{5})$ (for $n = 4m+3$), the modular root lies in $(s_-, s_+)$ in both cases, establishing the two-term formulas of Parts~(c) and~(d).
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:main4}: Critical Modular Exponent \texorpdfstring{$\beta_c = 1$}{beta\_c = 1}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main4}]
-\textbf{Part (a).} Fix $\beta < 1$ and set $\alpha := \frac{1-\beta}{2} > 0$. By the definition of the Gamma function,
+\textbf{Part (a).} We first prove $\lim_{t \to 0^+} q_\infty^{(\beta)}(e^{-t}) = \betaDir(-\beta)$ for every $\beta \in \R$. Apply the Cahen-Mellin integral $e^{-u} = \frac{1}{2\pi i}\int_{c - i\infty}^{c + i\infty} \Gamma(s) u^{-s}\, ds$ ($c > 0$, $u > 0$) to $u = \frac{t}{8}(2k+1)^2$ with $c := \max(\frac{\beta}{2} + 1, 1) > 0$. Since $\beta - 2c \le -2$, $\sum_{k=0}^{\infty}(2k+1)^{\beta - 2c} \le \sum_{k=0}^{\infty}(2k+1)^{-2} < \infty$, so Fubini's theorem yields
+\begin{equation}\label{eq:cahen-mellin}
+e^{-t/8} q_\infty^{(\beta)}(e^{-t}) = \frac{1}{2\pi i}\int_{c - i\infty}^{c + i\infty} \Gamma(s)\left(\frac{t}{8}\right)^{-s} \betaDir(2s - \beta)\, ds.
+\end{equation}
+Because $\betaDir(z)$ is entire and grows at most polynomially on vertical strips (by the Phragm\'en-Lindel\"of principle applied to~\eqref{eq:beta-fe} and Stirling's formula), whereas $|\Gamma(\sigma + i\tau)| \sim \sqrt{2\pi}|\tau|^{\sigma-1/2} e^{-\pi|\tau|/2}$ decays exponentially as $|\tau| \to \infty$, shifting the contour left across the simple pole of $\Gamma(s)$ at $s = 0$ (residue $1$) to $\operatorname{Re} s = -\frac{1}{2}$ yields
+\begin{equation}\label{eq:abel-limit-all}
+e^{-t/8} q_\infty^{(\beta)}(e^{-t}) = \betaDir(-\beta) + O_\beta(t^{1/2}) \xrightarrow[t \to 0^+]{} \betaDir(-\beta) \qquad (\forall \beta \in \R).
+\end{equation}
+
+Next, fix $\beta < 1$ and set $\alpha := \frac{1-\beta}{2} > 0$. By the definition of the Gamma function,
 \[
 (2k+1)^{-(1-\beta)} = (2k+1)^{-2\alpha} = \frac{1}{\Gamma(\alpha)} \int_{0}^{\infty} s^{\alpha - 1} e^{-s(2k+1)^2}\, ds \qquad (\forall k \ge 0).
 \]
@@ -777,45 +859,65 @@ Hence the tail $\sum_{k=2}^{\infty} (-1)^k a_k$ is strictly alternating with str
 q_\infty^{(\beta)}\!\left(\frac{2}{3^\beta}\right) < 1 - 2 + a_2 \le -1 + \frac{200}{729} = -\frac{529}{729} < 0.
 \]
 
-\emph{Regime 2: $\beta \in (1, 3)$.} Apply the Cahen-Mellin integral $e^{-u} = \frac{1}{2\pi i}\int_{c - i\infty}^{c + i\infty} \Gamma(s) u^{-s}\, ds$ ($c > 0$, $u > 0$) to $u = \frac{t}{8}(2k+1)^2$ with $c = \frac{\beta}{2} + 1$. Since $\sum_{k=0}^{\infty}(2k+1)^{\beta - 2c} = \sum_{k=0}^{\infty}(2k+1)^{-2} < \infty$, Fubini's theorem gives
-\[
-e^{-t/8} q_\infty^{(\beta)}(e^{-t}) = \frac{1}{2\pi i}\int_{c - i\infty}^{c + i\infty} \Gamma(s)\left(\frac{t}{8}\right)^{-s} \betaDir(2s - \beta)\, ds.
-\]
-Because $\betaDir(z)$ is entire and grows at most polynomially on vertical strips (by the Phragm\'en-Lindel\"of principle applied to the functional equation~\eqref{eq:beta-fe} and Stirling's formula), whereas $|\Gamma(\sigma + i\tau)| \sim \sqrt{2\pi}|\tau|^{\sigma-1/2} e^{-\pi|\tau|/2}$ decays exponentially as $|\tau| \to \infty$, shifting the contour left across the simple pole of $\Gamma(s)$ at $s = 0$ (residue $1$) to $\operatorname{Re} s = -\frac{1}{2}$ yields
-\[
-e^{-t/8} q_\infty^{(\beta)}(e^{-t}) = \betaDir(-\beta) + O(t^{1/2}) \xrightarrow[t \to 0^+]{} \betaDir(-\beta).
-\]
-Setting $s = \beta + 1$ in~\eqref{eq:beta-fe} and using $\sin\!\left(\frac{\pi(\beta+1)}{2}\right) = -\sin\!\left(\frac{\pi(\beta-1)}{2}\right)$ gives
+\emph{Regime 2: $\beta \in (1, 3)$.} By~\eqref{eq:abel-limit-all} in Part~(a), $\lim_{t \to 0^+} q_\infty^{(\beta)}(e^{-t}) = \betaDir(-\beta)$. Setting $s = \beta + 1$ in~\eqref{eq:beta-fe} and using $\sin\!\left(\frac{\pi(\beta+1)}{2}\right) = -\sin\!\left(\frac{\pi(\beta-1)}{2}\right)$ gives
 \[
 \betaDir(-\beta) = -\left(\frac{2}{\pi}\right)^{\beta+1} \sin\!\left(\frac{\pi(\beta-1)}{2}\right) \Gamma(\beta+1)\, \betaDir(\beta+1) < 0 \qquad (\forall \beta \in (1, 3)),
 \]
 because $\sin\!\left(\frac{\pi(\beta-1)}{2}\right) > 0$ on $(1,3)$ and $\betaDir(\beta+1) > 1 - 3^{-(\beta+1)} > 0$.
 
 In both regimes there exists $x_0 \in (0,1)$ with $q_\infty^{(\beta)}(x_0) < 0$. Since $q_{2m}^{(\beta)}(x_0) \to q_\infty^{(\beta)}(x_0) < 0$ as $m \to \infty$, we have $q_{2m}^{(\beta)}(x_0) < 0$ for all sufficiently large $m$. Together with $q_{2m}^{(\beta)}(0) = 1 > 0$ and $q_{2m}^{(\beta)}(1) = 1 + \sum_{j=1}^{m}((4j+1)^\beta - (4j-1)^\beta) > 1 > 0$, the intermediate value theorem produces at least one root of $q_{2m}^{(\beta)}$ in $(0, x_0)$ and at least one in $(x_0, 1)$, hence at least four real zeros of $p_{2m}^{(\beta)}(z) = q_{2m}^{(\beta)}(z^2)$.
+
+\smallskip
+\noindent\textbf{Part (c): Uniform spectral gap for $\beta < 1$.}
+Fix $\beta < 1$. By Part~(a), $q_\infty^{(\beta)}(e^{-t})$ is strictly increasing on $t \in (0,\infty)$ with $\lim_{t \to 0^+} q_\infty^{(\beta)}(e^{-t}) = \betaDir(-\beta)$ and $\lim_{t \to \infty} q_\infty^{(\beta)}(e^{-t}) = 1$. Since $q_\infty^{(\beta)}(e^{-t}) > 0$ for all $t > 0$, we have $0 \le \betaDir(-\beta) < 1$; in fact $\betaDir(-\beta) > 0$ for every $\beta < 1$: for $\beta < 0$, $\betaDir(-\beta) = \sum_{k=0}^{\infty}(-1)^k(2k+1)^\beta > 1 - 3^\beta > 0$, while for $\beta \in [0, 1)$, setting $s = \beta + 1$ in~\eqref{eq:beta-fe} gives $\betaDir(-\beta) = (\frac{2}{\pi})^{\beta+1}\cos(\frac{\pi\beta}{2})\Gamma(\beta+1)\betaDir(\beta+1) > 0$.
+
+For the upper bound $\limsup_{m\to\infty} m_{2m}^{(\beta)} \le \betaDir(-\beta)$, evaluate at $t_m := m^{-1}$: for every $k \ge 2m+1$, $t_m k(k+1)/2 \ge \frac{(2m+1)(2m+2)}{2m} > 2m$, so the tail $\sum_{k=2m+1}^{\infty} (2k+1)^\beta e^{-t_m k(k+1)/2} = O_\beta(m^{\max(\beta,0)} e^{-2m}) \to 0$, giving $m_{2m}^{(\beta)} \le q_{2m}^{(\beta)}(e^{-1/m}) = q_\infty^{(\beta)}(e^{-1/m}) + o(1) \to \betaDir(-\beta)$.
+
+For the matching lower bound:
+\begin{itemize}
+\item If $0 \le \beta < 1$, then for every $m \ge 0$ and every $x \ge 0$: on $x \ge 1$ we proved $q_{2m}^{(\beta)}(x) \ge 1 > \betaDir(-\beta)$; on $t \in (0, t_*^{(\beta)}(2m)]$ (for $\beta > 0$) we proved $q_{2m}^{(\beta)}(e^{-t}) \ge 1 > \betaDir(-\beta)$; and on $t \ge t_{\mathrm{tail}}^{(\beta)}(2m)$ (or all $t > 0$ when $\beta = 0$) we proved $q_{2m}^{(\beta)}(e^{-t}) > q_\infty^{(\beta)}(e^{-t}) > \betaDir(-\beta)$. Hence $m_{2m}^{(\beta)} > \betaDir(-\beta)$ for every $m \ge 0$, proving~\eqref{eq:subcritical-gap}.
+\item If $\beta < 0$, fix any $\varepsilon > 0$. Since $\sum_{k=0}^{\infty}(-1)^k(2k+1)^\beta = \betaDir(-\beta)$ converges, choose $M \ge 1$ such that $\sum_{k=0}^{2M-1}(-1)^k(2k+1)^\beta > \betaDir(-\beta) - \frac{\varepsilon}{2}$. For $K \ge M$, set $y_K := \frac{-\beta}{2K}\log\frac{4K+1}{4K-1} > 0$; since $y_K = O(K^{-2}) \to 0$, fix $K \ge M$ large enough that $\sum_{k=0}^{2M-1}(-1)^k(2k+1)^\beta e^{y k(k+1)/2} > \betaDir(-\beta) - \varepsilon$ for all $y \in [0, y_K]$. Now let $m > K$ and $x \ge 0$:
+  \begin{enumerate}
+  \item For $x \in [0, 1]$, decreasing alternating terms give $q_{2m}^{(\beta)}(x) > q_\infty^{(\beta)}(x) \ge \betaDir(-\beta)$.
+  \item For $x = e^y \in (1, e^{y_K}]$, $e^{2K y} \le (\frac{4K+1}{4K-1})^{-\beta}$ implies $c_{2K}(e^y) \le c_{2K-1}(e^y)$, so the valley index $r$ of $\{c_k(e^y)\}_{k=0}^{2m}$ satisfies $r \ge 2K \ge 2M$. Dropping the nonnegative terms beyond $k = 2M-1$ in the valley pairing of Case~3 above gives $q_{2m}^{(\beta)}(e^y) > \sum_{k=0}^{2M-1}(-1)^k c_k(e^y) > \betaDir(-\beta) - \varepsilon$.
+  \item For $x = e^y > e^{y_K}$, we have $c_{2m}(e^y) > c_{2m-1}(e^y)$ (since $m > K$ and $c_{k+1}/c_k$ increases with $k$), and $\frac{d}{dy}(c_{2m}(e^y) - c_{2m-1}(e^y)) = T_{2m} c_{2m}(e^y) - T_{2m-1} c_{2m-1}(e^y) > 0$. Hence by the valley pairing, $q_{2m}^{(\beta)}(e^y) \ge c_{2m}(e^y) - c_{2m-1}(e^y) > c_{2m}(e^{y_K}) - c_{2m-1}(e^{y_K}) \to +\infty$ as $m \to \infty$, so $q_{2m}^{(\beta)}(e^y) > 1 > \betaDir(-\beta)$ for all sufficiently large $m$.
+  \end{enumerate}
+  Therefore $\liminf_{m\to\infty} m_{2m}^{(\beta)} \ge \betaDir(-\beta) - \varepsilon$ for every $\varepsilon > 0$, proving~\eqref{eq:subcritical-gap}.
+\end{itemize}
 \end{proof}
 
 \section{Multi-Layer Computational and Formal Verification}
 
-All computational certificates and formal proofs are archived in the public MIT-licensed companion repository \url{https://github.com/lluiseriksson/vishnyakova-jacobi-zeros} and verified continuously via GitHub Actions across five independent layers:
+All computational certificates, tests, formal proofs, and build scripts are archived in the public MIT-licensed repository
+\begin{center}
+\url{https://github.com/lluiseriksson/vishnyakova-jacobi-zeros}
+\end{center}
+and verified continuously via GitHub Actions across five independent layers:
 \begin{enumerate}
-\item \textbf{Zero-float exact rational verification (\texttt{verify/verify\_zero\_float.py}):} Strictly AST-$(0,0,0)$ compliant (zero float literals, zero \texttt{float()} calls, zero floating-point module imports). Certifies via exact integer Vincent-Descartes isolation the exact root counts and simplicity of $q_n(x)$ and $r_n(u)$ on $(0,1)$ and $(0,\infty)$ for all $1 \le n \le 12$ (covering all finite base cases $n \in \{2,4,6,8,10,12\}$ of Theorem~\ref{thm:main3}), and certifies via exact rational interval arithmetic every analytic constant used in Theorems~\ref{thm:main1}, \ref{thm:main3}, and~\ref{thm:main4} ($e^{-15/8} > \frac{1}{7}$, $C_4 < 15$, $D_4 < 28$, $\frac{11}{48} C_4 < \frac{55}{16}$, $\frac{11}{48} D_4 < \frac{77}{12}$, Peano cutoffs $n \ge 12, 14, 16$, $\pi^2 - \frac{48}{5} + \frac{16}{25} > \frac{9}{10}$, $e^{-12} < 10^{-5}$, and the supercritical witness $-\frac{529}{729}$ with tail ratio $\frac{392}{18225}$).
-\item \textbf{High-precision check (\texttt{verify/hp\_check.py}):} Verifies to 50 to 120 decimal digits via \texttt{mpmath} both modular identities (relative error $< 10^{-100}$), the strict monotonicity and two-term asymptotics of $x_{2m+1}$ up to $n = 121$, the even-index minimum $m_{2m}$ up to $n = 120$, the continuum scaling limit $(1-\alpha)e^{-\alpha/2}$ and two-scale imaginary zeros, the heat-kernel integral identity~\eqref{eq:heat-kernel} ($< 10^{-40}$ error), and $\betaDir(-\beta) < 0$ on $(1,2)$.
-\item \textbf{Adversarial test suite (\texttt{tests/test\_verification.py}):} Runs under \texttt{pytest -W error}, including negative controls verifying that the AST audit detects injected floats, that Vincent-Descartes rejects non-simple double roots, and that supercritical even truncations $q_2^{(2)}, q_4^{(2)}$ indeed possess two roots in $(0,1)$.
-\item \textbf{Lean~4.36.0 constructive formalization (\texttt{lean/Main.lean}, \texttt{lean/AuditAxioms.lean}):} Built with \texttt{Init}-only imports under \texttt{-DwarningAsError=true} with zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. Formally proves $19$ core algebraic and combinatorial theorems, including the even/odd increasing-head lemmas, the V-shaped valley lemma for $\beta < 0$, the exact values of $q_n(1)$ and $r_n(1)$ across all residue classes modulo $4$, the period-$4$ sign equivalence for $(-1)^{k(k+3)/2}$, the Region~B cancellation identities and derivative-ratio monotonicity, the Peano cutoff inequalities, and the supercritical witness arithmetic. Every theorem audits strictly within $\{\texttt{propext}, \texttt{Quot.sound}\}$.
+\item \textbf{Zero-float exact rational verification} (\path{verify/verify_zero_float.py}): Strictly AST-$(0,0,0)$ compliant (zero float literals, zero \texttt{float()} calls, zero floating-point module imports). Certifies via exact integer Vincent-Descartes isolation every entry of Table~\ref{tab:vd-base} and the exact root counts and simplicity of $q_n(x)$ and $r_n(u)$ on $(0,1)$ and $(0,\infty)$ for all $1 \le n \le 12$, certifies via exact rational interval arithmetic every analytic constant used in Theorems~\ref{thm:main1}, \ref{thm:main3}, and~\ref{thm:main4} ($e^{-15/8} > \frac{1}{7}$, $C_4 < 15$, $D_4 < 28$, $|F_1'''| < 8$, $\frac{11}{48} C_4 < \frac{55}{16}$, $\frac{11}{48} D_4 < \frac{77}{12}$, Peano cutoffs $n \ge 12, 14, 16$, $\pi^2 - \frac{48}{5} + \frac{16}{25} > \frac{9}{10}$, $e^{-12} < 10^{-5}$, and the supercritical witness $-\frac{529}{729}$ with tail ratio $\frac{392}{18225}$), and cross-checks exact constants against \path{paper/main.tex}.
+\item \textbf{High-precision check} (\path{verify/hp_check.py}): Verifies to 50 to 120 decimal digits via \texttt{mpmath} both modular identities (relative error $< 10^{-100}$), both fourth-order Peano identities~\eqref{eq:peano-4m} and~\eqref{eq:peano-4m2} ($< 10^{-45}$ error), the strict monotonicity and two-term asymptotics of $x_{2m+1}$ up to $n = 121$, the even-index minimum $m_{2m}$ up to $n = 120$, the continuum scaling limit $(1-\alpha)e^{-\alpha/2}$ and two-scale imaginary zeros, the heat-kernel integral identity~\eqref{eq:heat-kernel} ($< 10^{-40}$ error), and the limiting minimum trichotomy $m_{2m}^{(\beta)} \to \betaDir(-\beta)$ for $\beta < 1$ and $\betaDir(-\beta) < 0$ on $(1,2)$.
+\item \textbf{Adversarial test suite} (\path{tests/test_verification.py}): Runs under \texttt{pytest -W error}, with negative controls verifying that the AST audit detects injected floats, that Vincent-Descartes rejects non-simple double roots, and that supercritical even truncations $q_2^{(2)}, q_4^{(2)}$ possess two roots in $(0,1)$.
+\item \textbf{Lean~4.36.0 formalization} (\path{lean/Main.lean}, \path{lean/AuditAxioms.lean}): Built with \texttt{Init}-only imports under \texttt{-DwarningAsError=true} with zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. Formally certifies $20$ supporting algebraic and combinatorial lemmas (the analytic limit, integral, and modular steps remain proved in the paper rather than formalized in Lean): the even/odd increasing-head lemmas, the V-shaped valley lemma for $\beta < 0$, the exact values of $q_n(1)$ and $r_n(1)$ across all residue classes modulo $4$, the corrected second-difference identity of Lemma~\ref{lem:rn-ge1}, the period-$4$ sign equivalence for $(-1)^{k(k+3)/2}$, the Region~B cancellation identities and derivative-ratio monotonicity, the Peano cutoff inequalities, and the supercritical witness arithmetic. Every theorem audits strictly within $\{\texttt{propext}, \texttt{Quot.sound}\}$.
+\item \textbf{Zero-warning LaTeX build and CI} (\path{paper/main.tex}, \path{.github/workflows/ci.yml}): Compiles the manuscript with \texttt{pdflatex} under a strict zero-warning, zero-overfull/underfull-box gate alongside Layers~1 through~4 on every push to \texttt{main}.
 \end{enumerate}
 
 \begin{thebibliography}{9}
 
 \bibitem{AIM2011}
 American Institute of Mathematics,
-\emph{AIM Problem Lists: Stability, hyperbolicity, and zero localization of functions},
-Section~8 (Zeros of specific functions), Conjecture~8.1 [A.~Vishnyakova], 2011,
-\url{http://aimpl.org/hyperbolicpoly}.
+\emph{AIM Problem Lists: Stability and hyperbolicity} (compiled from the December 2011 workshop \emph{Stability, hyperbolicity, and zero localization of functions}, organized by P.~Br\"and\'en, G.~Csordas, O.~Holtz, and M.~Tyaglov),
+Section~8 (Zeros of specific functions), Conjecture~8.1 [A.~Vishnyakova],
+\url{http://aimpl.org/hyperbolicpoly/8/}.
 
 \bibitem{AM2012}
 G.~E.~Andrews and M.~Merca,
 \emph{The truncated pentagonal number theorem},
 J. Combin. Theory Ser. A \textbf{119} (2012), 1639-1643.
+
+\bibitem{GZ2013}
+V.~J.~W.~Guo and J.~Zeng,
+\emph{Two truncated identities of Gauss},
+J. Combin. Theory Ser. A \textbf{120} (2013), no.~3, 700-707.
 
 \bibitem{Jacobi1829}
 C.~G.~J.~Jacobi,
@@ -827,10 +929,15 @@ O.~M.~Katkova, T.~Lobova, and A.~M.~Vishnyakova,
 \emph{On power series having sections with only real zeros},
 Comput. Methods Funct. Theory \textbf{3} (2003), 425-441.
 
-\bibitem{KS2012}
+\bibitem{KS2013}
 V.~P.~Kostov and B.~Shapiro,
 \emph{Hardy-Petrovitch-Hutchinson's problem and partial theta function},
 Duke Math. J. \textbf{162} (2013), 825-861.
+
+\bibitem{WY2019}
+C.~Wang and A.~J.~Yee,
+\emph{Truncated Jacobi triple product series},
+J. Combin. Theory Ser. A \textbf{166} (2019), 382-392.
 
 \end{thebibliography}
 
