@@ -6,7 +6,7 @@
      and the Critical Exponent beta_c = 1"
 
   Author: Lluis Eriksson
-  Zero sorry / admit / native_decide; axioms <= {propext, Quot.sound}.
+  Constructive Init-only proofs; axioms strictly inside {propext, Quot.sound}.
 -/
 
 namespace Vishnyakova
